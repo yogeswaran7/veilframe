@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Veilframe — On-device photo protection</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2c3 2 6 2.5 9 3v6c0 5-4 9-9 11-5-2-9-6-9-11V5c3-.5 6-1 9-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+</svg>
+<header>
+  <div class="wrap navbar">
+    <a class="brand" href="./"><img src="mark.svg" width="36" height="38" alt="">Veilframe</a>
+    <nav aria-label="Main">
+      <button data-dialog="how">How it works</button>
+      <button data-dialog="privacy">Privacy</button>
+      <a class="repo" href="https://github.com/yogeswaran7/veilframe" target="_blank" rel="noreferrer">GitHub <svg><use href="#arrow"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden autocomplete="off">
+  <section id="home" class="hero">
+    <div class="intro">
+      <h1>Keep your<br>photos <em>yours.</em></h1>
+      <p class="lead">Try subtle pixel changes designed to disrupt AI edits, right in your browser.</p>
+      <div id="drop">
+        <button class="primary" id="choose"><svg><use href="#upload"/></svg>Choose a photo</button>
+        <p>or drag and drop it here</p>
+        <small>JPG, PNG or WebP &nbsp;·&nbsp; Up to 20 MB</small>
+      </div>
+      <p class="assurance"><svg><use href="#lock"/></svg>Your photos never leave your device.</p>
+    </div>
+    <figure>
+      <div class="stack">
+        <div class="print"><img src="sample.png" id="sample" alt="Woman in a bright red sweater facing the sun in the mountains" draggable="false"></div>
+        <span class="tape" aria-hidden="true"></span>
+        <svg class="seal" aria-hidden="true" viewBox="0 0 140 140">
+          <defs><path id="ring" d="M70 70m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0"/></defs>
+          <circle cx="70" cy="70" r="64" stroke-width="11" stroke-linecap="round" stroke-dasharray="1 10.17"/>
+          <circle cx="70" cy="70" r="64"/>
+          <text><textPath href="#ring" textLength="289">ON DEVICE ✦ PHOTO PROTECTION ✦ </textPath></text>
+          <use href="#shield" x="39" y="39" width="62" height="62" stroke="white" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <figcaption><button id="try">Try the sample photo <svg><use href="#arrow"/></svg></button></figcaption>
+    </figure>
+  </section>
+  <section id="editor" class="hero" hidden>
+    <div class="preview">
+      <canvas id="before" aria-label="Selected photo"></canvas>
+      <canvas id="after" aria-label="Processed photo" hidden></canvas>
+      <div id="switch" hidden>
+        <button id="original" aria-pressed="false">Original</button>
+        <button id="result" aria-pressed="true">Protected</button>
+      </div>
+    </div>
+    <div class="controls">
+      <p id="dimensions"></p>
+      <h1 id="status" tabindex="-1">Protect your photo</h1>
+      <div id="options">
+        <fieldset><legend>Pixel change strength</legend>
+          <div class="choices">
+            <label><input type="radio" name="mode" value="subtle">Subtle</label>
+            <label><input type="radio" name="mode" value="balanced" checked>Balanced</label>
+            <label><input type="radio" name="mode" value="strong">Strong</label>
+          </div>
+        </fieldset>
+        <p id="hint"></p>
+        <button id="generate" class="primary"><svg><use href="#shield"/></svg>Generate protected copy</button>
+      </div>
+      <div id="working" hidden>
+        <progress max="100"></progress>
+        <p id="percent"></p>
+        <button class="secondary" id="cancel">Cancel processing</button>
+      </div>
+      <div id="ready" hidden>
+        <p>Compare both versions, then save your copy. Keep the PNG at its original size to preserve the changes.</p>
+        <button id="download" class="primary"><svg><use href="#down"/></svg>Download PNG</button>
+        <button class="secondary" id="again">Adjust strength</button>
+      </div>
+      <button class="clear" id="clear"><svg><use href="#close"/></svg>Clear photo</button>
+      <p class="fine">Experimental protection. Some AI tools can still edit your photo. <button data-dialog="how">Learn more</button></p>
+    </div>
+  </section>
+  <p id="error" role="alert" hidden></p>
+  <section class="benefits" aria-label="Photo protection features">
+    <article><svg><use href="#lock"/></svg><div><h2>Private by design</h2><p>No uploads, accounts or storage.</p></div></article>
+    <article><svg><use href="#eye"/></svg><div><h2>Subtle changes</h2><p>Choose how much pixels can shift.</p></div></article>
+    <article><svg><use href="#down"/></svg><div><h2>Full-size download</h2><p>Save a PNG at the original resolution.</p></div></article>
+  </section>
+</main>
+<footer class="wrap"><span>Inspired by <a href="https://github.com/MadryLab/photoguard" rel="noreferrer" target="_blank">PhotoGuard</a> by Madry Lab</span><button data-dialog="credits">Licenses &amp; credits</button></footer>
+<dialog id="how" aria-labelledby="how-title">
+  <h2 id="how-title">How it works</h2>
+  <h3>1. Choose a photo</h3><p>Select a JPG, PNG or WebP up to 20 MB and 16 megapixels, with a maximum of 8,192 pixels per side. Animated files produce a single still image.</p>
+  <h3>2. Generate a copy</h3><p>Veilframe uses a small neural network called TAESD. It adjusts pixels to make the network’s representation of your photo closer to that of a gray image. Higher settings allow more visible changes.</p>
+  <h3>3. Compare and download</h3><p>View both versions and download the PNG you generated. Resizing, filters and compression can undo the changes.</p>
+  <h3>What are the limits?</h3><p>This is an experimental adaptation of PhotoGuard’s encoder method. It uses a smaller model and working resolution. Protection against other models is unverified. Anyone with the photo can still copy or edit it.</p>
+</dialog>
+<dialog id="privacy" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">Your photo stays here</h2>
+  <p>Your browser opens your file in memory. It downloads the site and model files from this host. No photo, filename or pixel data is sent with those requests.</p>
+  <p>Veilframe has no account system, analytics, cookies or photo storage. Clear photo or close this page to release the app’s references to the image.</p>
+  <p>Only Download PNG requests a saved copy. The app does not control browser history, device memory management, hosting access logs or files you save. Original metadata such as EXIF and GPS is not copied to the PNG.</p>
+</dialog>
+<dialog id="credits" aria-labelledby="credits-title">
+  <h2 id="credits-title">Licenses &amp; credits</h2>
+  <p><a href="licenses/Veilframe.txt">Veilframe · MIT</a> by yogeswaran7. The sample portrait was AI-generated for this project.</p>
+  <p>Based on the <a href="https://arxiv.org/abs/2302.06588" target="_blank" rel="noreferrer">PhotoGuard research</a> by Salman, Khaddaj, Leclerc, Ilyas and Madry. <a href="licenses/PhotoGuard.txt">Madry Lab · MIT</a>.</p>
+  <p>TAESD encoder and weights by Ollin Boer Bohan. <a href="licenses/TAESD.txt">TAESD · MIT</a>. Kernel compiled with <a href="licenses/AssemblyScript.txt">AssemblyScript · Apache 2.0</a>.</p>
+  <p>This is an independent project.</p>
+</dialog>
+</body>
+</html>

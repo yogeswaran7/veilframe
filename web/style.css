@@ -1,0 +1,137 @@
+:root {
+  color-scheme: light;
+  --ink: #151e33;
+  --blue: #2858ed;
+  --mute: #555e71;
+  --line: #dedfe3;
+  --paper: #fafaf8;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+[hidden], .symbols { display: none !important }
+body, h1, h2, p, figure { margin: 0 }
+button, a { color: inherit; font: inherit; cursor: pointer; touch-action: manipulation }
+button { background: none; padding: 0; border: 0 }
+button:hover, a:hover { color: var(--blue) }
+:focus-visible { outline: 3px solid #7799ff; outline-offset: 4px }
+svg:not(.seal) { width: 1.27em; height: 1.27em; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round }
+.wrap { width: min(86%, 1140px); margin: auto }
+header { border-bottom: 1px solid var(--line) }
+.navbar, .brand, nav, .repo, .assurance, .primary, .secondary, #try, .clear, footer { display: flex; align-items: center }
+.navbar, footer { justify-content: space-between }
+.navbar { height: 88px }
+.brand, .repo { text-decoration: none }
+.brand { font-size: 26px; letter-spacing: -1.25px; font-weight: 700; gap: 9px }
+nav { gap: 38px; font-weight: 500; font-size: 15px }
+.repo { border: 1px solid #ced0d6; padding: 10px 16px; border-radius: 30px; gap: 6px }
+.repo svg, #try svg { width: 16px; height: 16px }
+.hero { display: grid; grid-template-columns: 47% 46%; gap: 7%; align-items: center; padding: clamp(52px, 7.8vh, 105px) 0 }
+h1, dialog h2 { font: 400 clamp(68px, 7.3vw, 100px)/.97 "Times New Roman", Times, serif; letter-spacing: -.035em }
+h1 em { color: var(--blue); font-weight: normal }
+.lead { font-size: clamp(18px, 1.49vw, 21px); letter-spacing: -.32px; line-height: 1.49; color: var(--mute); margin: 24px 0 30px; max-width: 440px }
+#drop { border: 1.5px dashed #9db3f8; background: #f1f5ff; border-radius: 19px; padding: 31px 10px 26px; text-align: center; cursor: pointer; transition: background .18s }
+#drop, .assurance { max-width: 460px }
+#drop:hover, body.drag #drop { background: #e6edff; border-color: var(--blue) }
+.primary, .secondary { justify-content: center; border-radius: 12px; min-height: 54px; font-size: 17px; font-weight: 600; gap: 11px; padding: 0 28px; transition: background .2s }
+.primary { background: var(--blue); color: white; box-shadow: inset 0 1px 1px #ffffff55, 0 3px 7px #1745bc23 }
+.primary:hover { background: #1746d6; color: white }
+#choose { margin: auto }
+#drop p { font-size: 15px; margin: 14px 0 9px; color: #394664 }
+#drop small { color: #65708a; font-size: 13px }
+.assurance { margin-top: 19px; justify-content: center; font-size: 14px; gap: 7px; color: var(--mute) }
+.assurance svg { width: 16px }
+figure { position: relative; padding: 27px 8% 0 4% }
+.stack { position: relative; isolation: isolate; transform: rotate(4deg) }
+.print, .stack::before { background: white; box-shadow: 0 2px 5px #19233914, 0 15px 34px #17243d13; border: 1px solid #0001; border-radius: 5px }
+.stack::before { content: ""; position: absolute; inset: 1% 2% 1% -2%; transform: rotate(-10deg); z-index: -1; background: #f7f6ef }
+.print { padding: 3.6% 3.6% 7.6% }
+.print img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover }
+.tape {
+  position: absolute; width: 37%; height: 10%; top: -3.5%; left: 30%; transform: rotate(-10deg);
+  background: repeating-linear-gradient(3deg, #8c784409 0 1px, transparent 1px 3px), #ebe4cbcb;
+  box-shadow: inset 0 0 6px #c5b48235;
+  clip-path: polygon(1% 0,100% 1%,98.8% 12%,100% 18%,99% 28%,100% 39%,99% 49%,100% 57%,99% 64%,100% 78%,99% 91%,100% 100%,0 99%,1% 88%,0 83%,1% 75%,0 65%,1% 48%,0 33%,1% 25%,0 10%);
+}
+.seal { position: absolute; width: 30%; right: -10%; bottom: 4%; transform: rotate(9deg); filter: drop-shadow(0 4px 4px #14277033) }
+.seal circle { fill: var(--blue); stroke: var(--blue) }
+.seal text { fill: #fff; font: 600 11px Arial, sans-serif; letter-spacing: 2.6px }
+#try { font-size: 15px; gap: 6px; margin: 43px auto 0; font-weight: 500; border-bottom: 1px solid #a8acb5; padding-bottom: 3px }
+.benefits { display: grid; grid-template-columns: 32% 34% 34%; padding: 40px 0; border-block: 1px solid var(--line) }
+article { display: flex; gap: 16px }
+article + article { border-left: 1px solid var(--line); padding-left: 12% }
+article svg:not(.seal) { width: 28px; height: 28px; color: var(--blue); flex: none; stroke-width: 1.6 }
+article h2 { line-height: 1.5; font-size: 18px; letter-spacing: -.45px }
+article p { font-size: 15px; line-height: 1.5; margin-top: 5px; color: var(--mute) }
+footer { color: var(--mute); font-size: 13px; padding: 25px 0 30px }
+dialog { border: 1px solid var(--line); border-radius: 22px; padding: 44px 34px 36px; width: min(92%, 530px); color: inherit; max-height: 88dvh }
+dialog::backdrop { background: #0f192971; backdrop-filter: blur(4px) }
+dialog h2 { font-size: 40px; letter-spacing: -.04em; margin-bottom: 22px }
+dialog h3 { font-size: 17px; margin: 22px 0 0 }
+dialog p, .controls p { color: var(--mute); line-height: 1.55; margin: 12px 0 0 }
+dialog h3 + p { margin-top: 5px }
+dialog button { position: absolute; right: 17px; top: 17px; display: grid; place-items: center; border-radius: 50%; background: #f0f1f5; width: 32px; height: 32px }
+#editor { min-height: 65vh }
+.preview { text-align: center }
+canvas { display: block; max-width: 100%; height: auto; max-height: 57vh; width: auto; margin: auto; border: 9px solid white; box-shadow: 0 6px 30px #1819291c; border-radius: 8px }
+.controls { max-width: 430px }
+#dimensions { font-size: 14px; color: var(--blue); font-weight: 500; margin: 0 0 12px }
+#status { font-size: clamp(47px, 4.5vw, 66px); outline: none; margin-bottom: 28px }
+fieldset { border: none; padding: 0; margin: 0 }
+legend { margin-bottom: 12px; padding: 0; font-weight: 600 }
+.choices, #switch { display: flex; padding: 4px; background: #edeff4; border-radius: 12px }
+.choices label, #switch button { flex: 1; padding: 11px 5px; text-align: center; border-radius: 9px; cursor: pointer; font-size: 15px; font-weight: 500 }
+.choices input { opacity: 0; position: absolute; width: 1px }
+.choices label:has(:focus-visible) { outline: 2px solid var(--blue) }
+.choices label:has(:checked), [aria-pressed="true"] { background: white; box-shadow: 0 1px 4px #0b1e4e1c; color: var(--blue) }
+#switch { max-width: 250px; margin: 22px auto 0 }
+.controls .primary, .secondary { width: 100%; margin-top: 24px }
+.secondary { border: 1px solid var(--line); margin-top: 12px; font-size: 16px }
+.clear { margin: 20px auto; gap: 4px; font-size: 15px }
+.controls .fine { font-size: 14px; margin-top: 30px; border-top: 1px solid var(--line); padding-top: 18px }
+.fine button { text-decoration: underline }
+progress { width: 100%; accent-color: var(--blue); height: 14px }
+#error { background: #ffece8; color: #933523; padding: 18px; border-radius: 12px; margin: -15px auto 25px; line-height: 1.5 }
+@media (max-width: 1170px) {
+  .wrap { width: 90% }
+  article + article { padding-left: 7% }
+  article { gap: 11px }
+  article p { font-size: 14px; padding-right: 10px }
+  h1 { font-size: 7.6vw }
+}
+@media (max-width: 760px) {
+  .navbar { height: 72px }
+  .brand { font-size: 22px; gap: 5px }
+  .brand img { width: 29px }
+  nav { font-size: 14px; gap: 18px }
+  .repo { border: 0; padding: 0; gap: 2px }
+  .hero { grid-template-columns: 1fr; padding: 45px 0; gap: 44px }
+  .intro { text-align: center }
+  h1 { font-size: clamp(55px, 14.9vw, 84px) }
+  .lead { margin: 19px auto 24px; font-size: 17px; max-width: 375px }
+  #drop, .assurance { margin-inline: auto }
+  #drop { padding: 23px 5px }
+  figure { width: min(91%, 460px); margin: auto; padding-top: 12px }
+  #try { margin-top: 36px }
+  .benefits { grid-template-columns: 1fr; gap: 24px; padding: 32px 0 }
+  article, article + article { border: 0; padding-left: 5%; gap: 18px }
+  article p { margin-top: 0 }
+  footer { flex-wrap: wrap; gap: 10px; font-size: 12px }
+  dialog { padding: 45px 23px 28px }
+  .controls { width: 100%; margin: auto }
+  #editor { padding-top: 22px; gap: 24px }
+  #status { font-size: 40px; margin-bottom: 20px }
+  canvas { max-height: 33vh }
+  #switch { margin-top: 12px }
+}
+@media (max-width: 490px) {
+  nav { gap: 14px; font-size: 13px }
+  .repo { display: none }
+  .assurance { font-size: 13px }
+}
+
+@media (max-width: 355px) {
+  nav { gap: 9px; font-size: 12px }
+  .brand { font-size: 19px }
+}
